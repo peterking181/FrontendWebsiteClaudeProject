@@ -1,0 +1,1060 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Sugar & Bloom — Boutique Bakery</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400;1,500;1,600&family=Jost:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+
+:root{
+  --cream:#F8F1E7;
+  --ivory:#FDFAF5;
+  --parchment:#EFE6D6;
+  --blush:#E8C4B8;
+  --rose:#C47B70;
+  --rose-deep:#A85E55;
+  --espresso:#231410;
+  --warm-brown:#5C3425;
+  --gold:#C49540;
+  --gold-light:#DDB96A;
+  --sage:#8A9E80;
+  --white:#FFFFFF;
+  --font-serif:'Cormorant Garamond',serif;
+  --font-sans:'Jost',sans-serif;
+  --max-w:1240px;
+}
+
+html{scroll-behavior:smooth}
+body{font-family:var(--font-sans);background:var(--ivory);color:var(--espresso);overflow-x:hidden;line-height:1.6}
+
+::-webkit-scrollbar{width:5px}
+::-webkit-scrollbar-track{background:var(--cream)}
+::-webkit-scrollbar-thumb{background:var(--rose);border-radius:3px}
+
+/* ─── NAV ─── */
+nav{
+  position:fixed;top:0;left:0;right:0;z-index:100;
+  padding:26px 56px;
+  display:flex;align-items:center;justify-content:space-between;
+  transition:all .4s ease;
+}
+nav.scrolled{
+  background:rgba(253,250,245,.95);backdrop-filter:blur(12px);
+  padding:16px 56px;
+  box-shadow:0 1px 0 rgba(35,20,16,.08);
+}
+.nav-logo{
+  font-family:var(--font-serif);font-size:1.45rem;font-weight:500;
+  color:#fff;text-decoration:none;letter-spacing:.02em;
+  transition:color .4s;
+}
+nav.scrolled .nav-logo{color:var(--espresso)}
+
+.nav-links{display:flex;align-items:center;gap:40px;list-style:none}
+.nav-links a{
+  font-size:.72rem;font-weight:500;letter-spacing:.14em;text-transform:uppercase;
+  color:rgba(255,255,255,.85);text-decoration:none;transition:color .3s;
+}
+nav.scrolled .nav-links a{color:var(--warm-brown)}
+.nav-links a:hover{color:var(--rose)!important}
+
+.nav-cta{
+  padding:10px 26px;border:1px solid rgba(255,255,255,.55);
+  color:#fff!important;border-radius:2px;transition:all .3s!important;
+}
+nav.scrolled .nav-cta{border-color:var(--rose);color:var(--rose)!important}
+.nav-cta:hover{background:var(--rose)!important;border-color:var(--rose)!important;color:#fff!important}
+
+/* ─── HERO ─── */
+#hero{
+  position:relative;height:100vh;min-height:680px;
+  display:flex;align-items:center;overflow:hidden;
+}
+.hero-img{position:absolute;inset:0;z-index:0}
+.hero-img img{width:100%;height:100%;object-fit:cover;object-position:center}
+.hero-overlay{
+  position:absolute;inset:0;z-index:1;
+  background:linear-gradient(140deg,rgba(35,20,16,.78) 0%,rgba(92,52,37,.48) 55%,rgba(196,149,64,.18) 100%);
+}
+/* grain texture */
+.hero-grain{
+  position:absolute;inset:0;z-index:2;opacity:.045;
+  background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)'/%3E%3C/svg%3E");
+  background-size:200px 200px;
+  pointer-events:none;
+}
+.hero-content{
+  position:relative;z-index:3;
+  max-width:var(--max-w);margin:0 auto;padding:0 56px;width:100%;
+}
+.hero-eyebrow{
+  display:inline-block;font-size:.68rem;font-weight:500;
+  letter-spacing:.28em;text-transform:uppercase;color:var(--gold-light);
+  margin-bottom:22px;
+  opacity:0;animation:fadeUp .8s ease .3s forwards;
+}
+.hero-title{
+  font-family:var(--font-serif);
+  font-size:clamp(5.5rem,11vw,10.5rem);
+  font-weight:400;color:#fff;
+  line-height:.86;letter-spacing:-.015em;
+  margin-bottom:28px;
+  opacity:0;animation:fadeUp .9s ease .5s forwards;
+}
+.hero-title .amp{font-style:italic;color:var(--gold-light);font-size:.72em}
+.hero-tag{
+  font-family:var(--font-serif);font-size:clamp(.95rem,1.8vw,1.3rem);
+  font-weight:300;font-style:italic;
+  color:rgba(255,255,255,.82);max-width:400px;
+  margin-bottom:44px;line-height:1.65;
+  opacity:0;animation:fadeUp .8s ease .7s forwards;
+}
+.hero-cta{
+  display:flex;gap:14px;flex-wrap:wrap;
+  opacity:0;animation:fadeUp .8s ease .9s forwards;
+}
+.btn-primary,.btn-ghost{
+  display:inline-block;padding:14px 34px;
+  font-size:.74rem;font-weight:500;letter-spacing:.14em;text-transform:uppercase;
+  text-decoration:none;transition:all .3s ease;border-radius:2px;
+}
+.btn-primary{background:var(--rose);color:#fff;border:1px solid var(--rose)}
+.btn-primary:hover{background:var(--rose-deep);border-color:var(--rose-deep);transform:translateY(-2px);box-shadow:0 10px 28px rgba(196,123,112,.4)}
+.btn-ghost{background:transparent;color:#fff;border:1px solid rgba(255,255,255,.45)}
+.btn-ghost:hover{background:rgba(255,255,255,.1);border-color:#fff}
+
+.scroll-hint{
+  position:absolute;bottom:38px;left:50%;transform:translateX(-50%);
+  z-index:3;display:flex;flex-direction:column;align-items:center;gap:8px;
+  opacity:0;animation:fadeIn 1s ease 1.5s forwards;
+}
+.scroll-hint span{font-size:.6rem;letter-spacing:.22em;text-transform:uppercase;color:rgba(255,255,255,.5)}
+.scroll-line{
+  width:1px;height:46px;
+  background:linear-gradient(to bottom,rgba(255,255,255,.55),transparent);
+  animation:pulse 1.6s ease-in-out infinite;
+}
+@keyframes pulse{0%,100%{opacity:.4;transform:scaleY(1)}50%{opacity:1;transform:scaleY(1.12)}}
+
+/* ─── MARQUEE ─── */
+.marquee-strip{background:var(--espresso);padding:15px 0;overflow:hidden;white-space:nowrap}
+.marquee-track{display:inline-flex;animation:marquee 22s linear infinite}
+.marquee-item{
+  display:inline-flex;align-items:center;gap:22px;padding:0 28px;
+  font-family:var(--font-serif);font-size:.88rem;font-style:italic;font-weight:300;
+  color:var(--cream);letter-spacing:.04em;
+}
+.marquee-dot{width:4px;height:4px;border-radius:50%;background:var(--gold);flex-shrink:0}
+@keyframes marquee{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+
+/* ─── SECTION COMMON ─── */
+.section-head{text-align:center;margin-bottom:60px}
+.eyebrow{
+  display:inline-block;font-size:.68rem;font-weight:500;
+  letter-spacing:.25em;text-transform:uppercase;color:var(--rose);margin-bottom:14px;
+}
+.section-title{
+  font-family:var(--font-serif);font-size:clamp(2.4rem,5vw,3.8rem);
+  font-weight:400;color:var(--espresso);line-height:1.1;letter-spacing:-.01em;
+}
+.section-title em{font-style:italic;color:var(--rose)}
+.divider{width:44px;height:1px;background:var(--gold);margin:18px auto 0}
+
+/* ─── QUIZ ─── */
+#quiz{
+  padding:110px 40px;background:var(--cream);position:relative;overflow:hidden;
+}
+#quiz::before{
+  content:'';position:absolute;top:-80px;right:-80px;
+  width:480px;height:480px;border-radius:50%;
+  background:radial-gradient(circle,rgba(196,149,64,.07) 0%,transparent 70%);
+  pointer-events:none;
+}
+.quiz-wrap{max-width:740px;margin:0 auto}
+
+.quiz-progress{display:flex;justify-content:center;gap:10px;margin-bottom:52px}
+.prog-dot{
+  height:2px;width:28px;background:var(--blush);border-radius:1px;
+  transition:all .4s ease;
+}
+.prog-dot.active{width:60px;background:var(--rose)}
+.prog-dot.done{background:var(--sage)}
+
+#quiz-stage{position:relative;min-height:420px}
+.q-card{
+  position:absolute;top:0;left:0;right:0;
+  opacity:0;pointer-events:none;
+  transform:translateX(50px);
+  transition:opacity .4s ease,transform .4s cubic-bezier(.4,0,.2,1);
+}
+.q-card.active{
+  position:relative;opacity:1;pointer-events:all;transform:translateX(0);
+}
+
+.q-num{
+  font-size:.68rem;font-weight:500;letter-spacing:.2em;text-transform:uppercase;
+  color:var(--rose);margin-bottom:10px;
+}
+.q-text{
+  font-family:var(--font-serif);font-size:clamp(1.7rem,3.5vw,2.65rem);
+  font-weight:400;color:var(--espresso);margin-bottom:36px;line-height:1.22;
+}
+
+.q-opts{display:grid;grid-template-columns:repeat(2,1fr);gap:11px}
+.q-opt{
+  padding:18px 22px;background:var(--ivory);
+  border:1.5px solid var(--parchment);border-radius:3px;
+  cursor:pointer;text-align:left;display:flex;align-items:center;gap:13px;
+  font-family:var(--font-sans);font-size:.92rem;color:var(--warm-brown);
+  transition:all .22s ease;
+}
+.q-opt:hover{border-color:var(--rose);background:#fff;transform:translateY(-2px);box-shadow:0 8px 22px rgba(196,123,112,.12)}
+.q-opt.sel{border-color:var(--rose);background:linear-gradient(135deg,rgba(196,123,112,.05),rgba(196,149,64,.04));box-shadow:0 0 0 3px rgba(196,123,112,.14)}
+.q-icon{
+  width:42px;height:42px;border-radius:50%;background:var(--parchment);
+  display:flex;align-items:center;justify-content:center;
+  font-size:1.25rem;flex-shrink:0;transition:background .22s;
+}
+.q-opt:hover .q-icon,.q-opt.sel .q-icon{background:var(--blush)}
+.opt-label{font-weight:500;color:var(--espresso);display:block;line-height:1.3}
+.opt-sub{font-size:.76rem;color:var(--rose);font-style:italic;display:block}
+.q-opt.full{grid-column:1/-1}
+
+/* result */
+#quiz-result{
+  display:none;text-align:center;
+  opacity:0;transform:translateY(16px);
+  transition:opacity .5s ease,transform .5s ease;
+}
+#quiz-result.show{display:block}
+#quiz-result.visible{opacity:1;transform:translateY(0)}
+
+.res-badge{
+  display:inline-block;padding:7px 20px;background:var(--rose);color:#fff;
+  font-size:.68rem;letter-spacing:.14em;text-transform:uppercase;font-weight:500;
+  border-radius:2px;margin-bottom:22px;
+}
+.res-name{
+  font-family:var(--font-serif);font-size:clamp(2rem,4.5vw,3.2rem);
+  font-weight:400;font-style:italic;color:var(--espresso);
+  margin-bottom:14px;line-height:1.2;
+}
+.res-img{
+  width:100%;max-width:480px;height:300px;object-fit:cover;
+  border-radius:3px;margin:0 auto 28px;display:block;
+  box-shadow:0 24px 60px rgba(35,20,16,.18);
+}
+.res-desc{font-size:.95rem;color:var(--warm-brown);max-width:480px;margin:0 auto 18px;line-height:1.75}
+.res-price{font-family:var(--font-serif);font-size:1.4rem;color:var(--gold);font-weight:500;margin-bottom:30px}
+.res-btns{display:flex;gap:14px;justify-content:center;flex-wrap:wrap}
+.btn-retake{
+  padding:13px 28px;background:transparent;
+  border:1.5px solid var(--blush);color:var(--warm-brown);
+  font-family:var(--font-sans);font-size:.72rem;font-weight:500;
+  letter-spacing:.12em;text-transform:uppercase;cursor:pointer;
+  border-radius:2px;transition:all .3s;
+}
+.btn-retake:hover{border-color:var(--rose);color:var(--rose)}
+
+/* ─── MENU ─── */
+#menu{padding:120px 40px;background:var(--ivory)}
+.menu-inner{max-width:var(--max-w);margin:0 auto}
+.menu-grid{
+  display:grid;
+  grid-template-columns:repeat(3,1fr);
+  gap:22px;
+}
+
+.m-card{
+  background:#fff;border-radius:3px;overflow:hidden;
+  transition:transform .4s ease,box-shadow .4s ease;
+  opacity:0;transform:translateY(28px);
+  transition:opacity .5s ease,transform .5s ease,box-shadow .4s ease;
+}
+.m-card.visible{opacity:1;transform:translateY(0)}
+.m-card:hover{transform:translateY(-6px);box-shadow:0 24px 56px rgba(35,20,16,.11)}
+.m-card.wide{grid-column:span 2}
+
+.m-img{position:relative;overflow:hidden;height:260px}
+.m-card.wide .m-img{height:380px}
+.m-img img{width:100%;height:100%;object-fit:cover;transition:transform .65s ease}
+.m-card:hover .m-img img{transform:scale(1.06)}
+.m-badge{
+  position:absolute;top:14px;right:14px;
+  padding:5px 12px;background:var(--espresso);color:var(--gold-light);
+  font-size:.62rem;letter-spacing:.14em;text-transform:uppercase;
+  font-weight:500;border-radius:2px;
+}
+.m-body{padding:22px 24px}
+.m-name{
+  font-family:var(--font-serif);font-size:1.38rem;
+  font-weight:500;color:var(--espresso);margin-bottom:7px;line-height:1.2;
+}
+.m-desc{
+  font-size:.83rem;color:var(--warm-brown);line-height:1.65;
+  margin-bottom:14px;opacity:.85;
+}
+.m-foot{display:flex;align-items:center;justify-content:space-between}
+.m-price{font-family:var(--font-serif);font-size:1.05rem;font-weight:500;color:var(--rose)}
+.m-order{
+  font-size:.7rem;letter-spacing:.14em;text-transform:uppercase;
+  color:var(--espresso);text-decoration:none;font-weight:600;
+  border-bottom:1.5px solid var(--espresso);padding-bottom:2px;
+  transition:all .2s;
+}
+.m-order:hover{color:var(--rose);border-color:var(--rose)}
+
+/* ─── TESTIMONIALS ─── */
+#testimonials{
+  padding:120px 40px;background:var(--espresso);
+  position:relative;overflow:hidden;
+}
+#testimonials::before{
+  content:'"';position:absolute;top:-80px;left:60px;
+  font-family:var(--font-serif);font-size:420px;color:rgba(255,255,255,.022);
+  line-height:1;font-style:italic;pointer-events:none;
+}
+.testi-inner{max-width:var(--max-w);margin:0 auto}
+#testimonials .section-title{color:var(--cream)}
+#testimonials .eyebrow{color:var(--gold-light)}
+#testimonials .divider{background:var(--rose)}
+
+.testi-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:28px}
+.t-card{
+  padding:38px 30px;
+  background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.07);
+  border-radius:3px;transition:all .4s ease;
+  opacity:0;transform:translateY(22px);
+}
+.t-card.visible{opacity:1;transform:translateY(0)}
+.t-card:hover{background:rgba(255,255,255,.07);border-color:rgba(196,149,64,.28)}
+
+.t-stars{color:var(--gold-light);font-size:.82rem;letter-spacing:4px;margin-bottom:18px}
+.t-text{
+  font-family:var(--font-serif);font-size:1.03rem;font-style:italic;
+  font-weight:300;color:rgba(253,250,245,.84);line-height:1.78;margin-bottom:26px;
+}
+.t-author{display:flex;align-items:center;gap:12px}
+.t-avatar{
+  width:44px;height:44px;border-radius:50%;object-fit:cover;
+  border:2px solid rgba(196,149,64,.28);
+}
+.t-name{font-size:.84rem;font-weight:600;color:var(--cream);display:block;letter-spacing:.04em}
+.t-occasion{font-size:.73rem;color:var(--rose);font-style:italic;display:block}
+
+/* ─── CONTACT ─── */
+#contact{padding:120px 40px;background:var(--cream)}
+.contact-inner{
+  max-width:var(--max-w);margin:0 auto;
+  display:grid;grid-template-columns:1fr 1.45fr;gap:88px;align-items:start;
+}
+.c-info .section-head{text-align:left;margin-bottom:36px}
+.c-info .divider{margin:18px 0 0}
+.c-blurb{font-size:.93rem;color:var(--warm-brown);line-height:1.82;margin-bottom:38px}
+.c-details{display:flex;flex-direction:column;gap:18px}
+.c-detail{display:flex;gap:14px;align-items:flex-start}
+.c-icon{
+  width:40px;height:40px;border-radius:50%;background:var(--parchment);
+  display:flex;align-items:center;justify-content:center;font-size:.95rem;flex-shrink:0;
+}
+.c-lbl{font-size:.68rem;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:var(--rose);display:block}
+.c-val{font-size:.88rem;color:var(--espresso);display:block}
+
+.order-form{
+  background:#fff;padding:48px;border-radius:3px;
+  box-shadow:0 24px 60px rgba(35,20,16,.07);
+}
+.form-h{
+  font-family:var(--font-serif);font-size:1.55rem;font-weight:500;
+  color:var(--espresso);margin-bottom:30px;
+}
+.f-row{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.f-grp{margin-bottom:18px}
+.f-grp label{
+  display:block;font-size:.67rem;font-weight:600;
+  letter-spacing:.12em;text-transform:uppercase;color:var(--rose);margin-bottom:7px;
+}
+.f-grp input,.f-grp select,.f-grp textarea{
+  width:100%;padding:13px 15px;
+  background:var(--ivory);border:1.5px solid var(--parchment);
+  border-radius:3px;font-family:var(--font-sans);font-size:.88rem;
+  color:var(--espresso);transition:all .25s;outline:none;appearance:none;
+}
+.f-grp input:focus,.f-grp select:focus,.f-grp textarea:focus{
+  border-color:var(--rose);background:#fff;box-shadow:0 0 0 3px rgba(196,123,112,.1);
+}
+.f-grp textarea{resize:vertical;min-height:115px;line-height:1.6}
+.f-grp select{
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='11' height='7' viewBox='0 0 11 7'%3E%3Cpath d='M1 1l4.5 4.5L10 1' stroke='%23A85E55' stroke-width='1.5' fill='none' stroke-linecap='round'/%3E%3C/svg%3E");
+  background-repeat:no-repeat;background-position:right 14px center;
+  padding-right:38px;cursor:pointer;
+}
+.f-submit{
+  width:100%;padding:15px;background:var(--espresso);color:var(--cream);
+  border:none;font-family:var(--font-sans);font-size:.75rem;font-weight:600;
+  letter-spacing:.14em;text-transform:uppercase;cursor:pointer;
+  border-radius:3px;margin-top:6px;transition:all .3s;
+}
+.f-submit:hover{background:var(--rose-deep);transform:translateY(-1px);box-shadow:0 8px 22px rgba(168,94,85,.3)}
+.f-success{display:none;text-align:center;padding:48px 0}
+.f-success.show{display:block}
+.success-icon{font-size:2.4rem;margin-bottom:14px}
+.success-title{
+  font-family:var(--font-serif);font-size:1.75rem;font-style:italic;
+  color:var(--espresso);margin-bottom:8px;
+}
+.success-txt{font-size:.88rem;color:var(--warm-brown)}
+
+/* ─── FOOTER ─── */
+footer{background:var(--espresso);padding:64px 56px 40px}
+.foot-inner{max-width:var(--max-w);margin:0 auto}
+.foot-top{
+  display:grid;grid-template-columns:1.6fr 1fr 1fr;gap:64px;
+  margin-bottom:56px;padding-bottom:44px;
+  border-bottom:1px solid rgba(255,255,255,.08);
+}
+.foot-brand{
+  font-family:var(--font-serif);font-size:2.1rem;
+  font-weight:400;color:var(--cream);line-height:1.05;margin-bottom:14px;
+}
+.foot-brand em{font-style:italic;color:var(--gold-light)}
+.foot-tag{font-size:.84rem;color:rgba(248,241,231,.45);font-style:italic;font-family:var(--font-serif);line-height:1.65}
+.foot-col-h{font-size:.67rem;font-weight:600;letter-spacing:.2em;text-transform:uppercase;color:var(--gold-light);margin-bottom:22px}
+.foot-links{list-style:none;display:flex;flex-direction:column;gap:11px}
+.foot-links a{color:rgba(248,241,231,.48);text-decoration:none;font-size:.87rem;transition:color .2s}
+.foot-links a:hover{color:var(--rose)}
+.foot-bottom{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:14px}
+.foot-copy{font-size:.75rem;color:rgba(248,241,231,.28)}
+.foot-social{display:flex;gap:14px}
+.social-a{
+  width:36px;height:36px;border:1px solid rgba(255,255,255,.1);border-radius:50%;
+  display:flex;align-items:center;justify-content:center;
+  font-size:.72rem;font-weight:600;color:rgba(255,255,255,.35);text-decoration:none;
+  transition:all .3s;
+}
+.social-a:hover{border-color:var(--rose);color:var(--rose);background:rgba(196,123,112,.1)}
+
+/* ─── ANIMATIONS ─── */
+@keyframes fadeUp{from{opacity:0;transform:translateY(22px)}to{opacity:1;transform:translateY(0)}}
+@keyframes fadeIn{from{opacity:0}to{opacity:1}}
+
+/* ─── RESPONSIVE ─── */
+@media(max-width:960px){
+  nav,nav.scrolled{padding:18px 24px}
+  .nav-links{display:none}
+  .hero-content{padding:0 24px}
+  #quiz{padding:80px 24px}
+  .q-opts{grid-template-columns:1fr}
+  .q-opt.full{grid-column:auto}
+  .menu-grid{grid-template-columns:1fr}
+  .m-card.wide{grid-column:auto}
+  .m-card.wide .m-img{height:260px}
+  .testi-grid{grid-template-columns:1fr}
+  .contact-inner{grid-template-columns:1fr;gap:48px}
+  .order-form{padding:32px 22px}
+  .f-row{grid-template-columns:1fr}
+  .foot-top{grid-template-columns:1fr;gap:36px}
+  footer{padding:48px 24px 32px}
+}
+</style>
+</head>
+<body>
+
+<!-- ── NAV ── -->
+<nav id="nav">
+  <a href="#" class="nav-logo">Sugar &amp; Bloom</a>
+  <ul class="nav-links">
+    <li><a href="#quiz">Find My Cake</a></li>
+    <li><a href="#menu">Menu</a></li>
+    <li><a href="#testimonials">Stories</a></li>
+    <li><a href="#contact" class="nav-cta">Order Now</a></li>
+  </ul>
+</nav>
+
+<!-- ── HERO ── -->
+<section id="hero">
+  <div class="hero-img">
+    <img src="https://images.unsplash.com/photo-1578985545062-69928b1d9587?w=1920&q=80&fit=crop" alt="Beautiful layered cake">
+  </div>
+  <div class="hero-overlay"></div>
+  <div class="hero-grain"></div>
+  <div class="hero-content">
+    <span class="hero-eyebrow">Est. 2018 &ensp;·&ensp; Handcrafted with Love &ensp;·&ensp; Boutique Bakery</span>
+    <h1 class="hero-title">Sugar<br><span class="amp">&amp;</span><br>Bloom</h1>
+    <p class="hero-tag">Handcrafted cakes for life's sweetest moments</p>
+    <div class="hero-cta">
+      <a href="#quiz" class="btn-primary">Find Your Perfect Cake</a>
+      <a href="#menu" class="btn-ghost">Explore the Menu</a>
+    </div>
+  </div>
+  <div class="scroll-hint">
+    <span>Scroll</span>
+    <div class="scroll-line"></div>
+  </div>
+</section>
+
+<!-- ── MARQUEE ── -->
+<div class="marquee-strip" aria-hidden="true">
+  <div class="marquee-track">
+    <span class="marquee-item"><span class="marquee-dot"></span>Bespoke Wedding Cakes</span>
+    <span class="marquee-item"><span class="marquee-dot"></span>Birthday Celebrations</span>
+    <span class="marquee-item"><span class="marquee-dot"></span>Anniversary Specials</span>
+    <span class="marquee-item"><span class="marquee-dot"></span>Custom Flavours</span>
+    <span class="marquee-item"><span class="marquee-dot"></span>Seasonal Collections</span>
+    <span class="marquee-item"><span class="marquee-dot"></span>Same-Week Orders</span>
+    <span class="marquee-item"><span class="marquee-dot"></span>Bespoke Wedding Cakes</span>
+    <span class="marquee-item"><span class="marquee-dot"></span>Birthday Celebrations</span>
+    <span class="marquee-item"><span class="marquee-dot"></span>Anniversary Specials</span>
+    <span class="marquee-item"><span class="marquee-dot"></span>Custom Flavours</span>
+    <span class="marquee-item"><span class="marquee-dot"></span>Seasonal Collections</span>
+    <span class="marquee-item"><span class="marquee-dot"></span>Same-Week Orders</span>
+  </div>
+</div>
+
+<!-- ── QUIZ ── -->
+<section id="quiz">
+  <div class="quiz-wrap">
+    <div class="section-head">
+      <span class="eyebrow">Personalised For You</span>
+      <h2 class="section-title">Find Your <em>Perfect Cake</em></h2>
+      <div class="divider"></div>
+    </div>
+
+    <div class="quiz-progress" id="quiz-prog">
+      <div class="prog-dot active" id="pd1"></div>
+      <div class="prog-dot" id="pd2"></div>
+      <div class="prog-dot" id="pd3"></div>
+    </div>
+
+    <div id="quiz-stage">
+      <!-- Q1 -->
+      <div class="q-card active" id="q1">
+        <p class="q-num">Question 1 of 3</p>
+        <h3 class="q-text">What's the occasion?</h3>
+        <div class="q-opts">
+          <button class="q-opt" data-q="1" data-v="birthday">
+            <span class="q-icon">🎂</span>
+            <span><span class="opt-label">Birthday</span><span class="opt-sub">Let's celebrate you</span></span>
+          </button>
+          <button class="q-opt" data-q="1" data-v="wedding">
+            <span class="q-icon">💍</span>
+            <span><span class="opt-label">Wedding</span><span class="opt-sub">Your perfect day</span></span>
+          </button>
+          <button class="q-opt" data-q="1" data-v="anniversary">
+            <span class="q-icon">🥂</span>
+            <span><span class="opt-label">Anniversary</span><span class="opt-sub">Celebrate your love</span></span>
+          </button>
+          <button class="q-opt" data-q="1" data-v="just-because">
+            <span class="q-icon">🌸</span>
+            <span><span class="opt-label">Just Because</span><span class="opt-sub">Every day is special</span></span>
+          </button>
+        </div>
+      </div>
+
+      <!-- Q2 -->
+      <div class="q-card" id="q2">
+        <p class="q-num">Question 2 of 3</p>
+        <h3 class="q-text">What's your flavour preference?</h3>
+        <div class="q-opts">
+          <button class="q-opt" data-q="2" data-v="chocolate">
+            <span class="q-icon">🍫</span>
+            <span><span class="opt-label">Chocolate</span><span class="opt-sub">Rich &amp; indulgent</span></span>
+          </button>
+          <button class="q-opt" data-q="2" data-v="vanilla">
+            <span class="q-icon">🤍</span>
+            <span><span class="opt-label">Vanilla</span><span class="opt-sub">Classic elegance</span></span>
+          </button>
+          <button class="q-opt" data-q="2" data-v="red-velvet">
+            <span class="q-icon">❤️</span>
+            <span><span class="opt-label">Red Velvet</span><span class="opt-sub">Bold &amp; romantic</span></span>
+          </button>
+          <button class="q-opt" data-q="2" data-v="lemon">
+            <span class="q-icon">🍋</span>
+            <span><span class="opt-label">Lemon</span><span class="opt-sub">Bright &amp; refreshing</span></span>
+          </button>
+          <button class="q-opt full" data-q="2" data-v="surprise">
+            <span class="q-icon">✨</span>
+            <span><span class="opt-label">Surprise Me</span><span class="opt-sub">Chef's inspired selection</span></span>
+          </button>
+        </div>
+      </div>
+
+      <!-- Q3 -->
+      <div class="q-card" id="q3">
+        <p class="q-num">Question 3 of 3</p>
+        <h3 class="q-text">What's your budget?</h3>
+        <div class="q-opts">
+          <button class="q-opt" data-q="3" data-v="under-50">
+            <span class="q-icon">💛</span>
+            <span><span class="opt-label">Under $50</span><span class="opt-sub">Sweet &amp; simple</span></span>
+          </button>
+          <button class="q-opt" data-q="3" data-v="50-100">
+            <span class="q-icon">💚</span>
+            <span><span class="opt-label">$50 – $100</span><span class="opt-sub">Beautiful &amp; complete</span></span>
+          </button>
+          <button class="q-opt" data-q="3" data-v="100-200">
+            <span class="q-icon">💙</span>
+            <span><span class="opt-label">$100 – $200</span><span class="opt-sub">Elevated &amp; artisanal</span></span>
+          </button>
+          <button class="q-opt" data-q="3" data-v="200plus">
+            <span class="q-icon">💜</span>
+            <span><span class="opt-label">$200+</span><span class="opt-sub">The grand statement</span></span>
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Result -->
+    <div id="quiz-result">
+      <div class="res-badge">Your Perfect Match</div>
+      <h3 class="res-name" id="res-name">The Grand Romance</h3>
+      <img id="res-img" src="" alt="" class="res-img">
+      <p class="res-desc" id="res-desc"></p>
+      <p class="res-price" id="res-price"></p>
+      <div class="res-btns">
+        <a href="#contact" class="btn-primary">Order This Cake</a>
+        <button class="btn-retake" onclick="retakeQuiz()">Start Over</button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ── MENU ── -->
+<section id="menu">
+  <div class="menu-inner">
+    <div class="section-head">
+      <span class="eyebrow">Our Collection</span>
+      <h2 class="section-title">Crafted with <em>Intention</em></h2>
+      <div class="divider"></div>
+    </div>
+    <div class="menu-grid">
+
+      <div class="m-card wide" data-delay="0">
+        <div class="m-img">
+          <img src="https://images.unsplash.com/photo-1578985545062-69928b1d9587?w=900&q=80&fit=crop" alt="Midnight Velvet">
+          <span class="m-badge">Bestseller</span>
+        </div>
+        <div class="m-body">
+          <h3 class="m-name">Midnight Velvet</h3>
+          <p class="m-desc">Three layers of dark chocolate sponge, salted caramel buttercream, and a mirror-glaze finish. Intensely indulgent and utterly unforgettable.</p>
+          <div class="m-foot">
+            <span class="m-price">From $85</span>
+            <a href="#contact" class="m-order">Order →</a>
+          </div>
+        </div>
+      </div>
+
+      <div class="m-card" data-delay="1">
+        <div class="m-img">
+          <img src="https://images.unsplash.com/photo-1464349095431-e9a21285b5f3?w=600&q=80&fit=crop" alt="The Grand Affair">
+          <span class="m-badge">Signature</span>
+        </div>
+        <div class="m-body">
+          <h3 class="m-name">The Grand Affair</h3>
+          <p class="m-desc">Three-tiered champagne sponge with elderflower cream and hand-piped sugar flowers — bridal perfection.</p>
+          <div class="m-foot">
+            <span class="m-price">From $350</span>
+            <a href="#contact" class="m-order">Order →</a>
+          </div>
+        </div>
+      </div>
+
+      <div class="m-card" data-delay="2">
+        <div class="m-img">
+          <img src="https://images.unsplash.com/photo-1565958011703-44f9829ba187?w=600&q=80&fit=crop" alt="Sunshine Bloom">
+        </div>
+        <div class="m-body">
+          <h3 class="m-name">Sunshine Bloom</h3>
+          <p class="m-desc">Bright lemon sponge with lavender honey cream and candied citrus peel. A garden party in every slice.</p>
+          <div class="m-foot">
+            <span class="m-price">From $65</span>
+            <a href="#contact" class="m-order">Order →</a>
+          </div>
+        </div>
+      </div>
+
+      <div class="m-card" data-delay="3">
+        <div class="m-img">
+          <img src="https://images.unsplash.com/photo-1535141192574-5d4897c12636?w=600&q=80&fit=crop" alt="Classic Celebration">
+          <span class="m-badge">Popular</span>
+        </div>
+        <div class="m-body">
+          <h3 class="m-name">Classic Celebration</h3>
+          <p class="m-desc">Fluffy vanilla bean sponge, whipped mascarpone frosting, and fresh berry compote. Birthday perfection.</p>
+          <div class="m-foot">
+            <span class="m-price">From $55</span>
+            <a href="#contact" class="m-order">Order →</a>
+          </div>
+        </div>
+      </div>
+
+      <div class="m-card" data-delay="4">
+        <div class="m-img">
+          <img src="https://images.unsplash.com/photo-1488477181946-6428a0291777?w=600&q=80&fit=crop" alt="The Velvet Romance">
+        </div>
+        <div class="m-body">
+          <h3 class="m-name">The Velvet Romance</h3>
+          <p class="m-desc">Luxurious red velvet layers with tangy cream cheese frosting and rose petal decoration. Drama and elegance.</p>
+          <div class="m-foot">
+            <span class="m-price">From $75</span>
+            <a href="#contact" class="m-order">Order →</a>
+          </div>
+        </div>
+      </div>
+
+      <div class="m-card" data-delay="5">
+        <div class="m-img">
+          <img src="https://images.unsplash.com/photo-1621303837174-89787a7d4729?w=600&q=80&fit=crop" alt="Garden in Bloom">
+          <span class="m-badge">Seasonal</span>
+        </div>
+        <div class="m-body">
+          <h3 class="m-name">Garden in Bloom</h3>
+          <p class="m-desc">Adorned with edible flowers, honey sponge, and herb-infused buttercream. A living work of art.</p>
+          <div class="m-foot">
+            <span class="m-price">From $95</span>
+            <a href="#contact" class="m-order">Order →</a>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- ── TESTIMONIALS ── -->
+<section id="testimonials">
+  <div class="testi-inner">
+    <div class="section-head">
+      <span class="eyebrow">Sweet Stories</span>
+      <h2 class="section-title">Heard from <em>Our Guests</em></h2>
+      <div class="divider"></div>
+    </div>
+    <div class="testi-grid">
+
+      <div class="t-card" data-delay="1">
+        <div class="t-stars">★★★★★</div>
+        <p class="t-text">"The wedding cake was an absolute dream. Every guest was asking where it came from — it looked like something from a magazine and tasted even better. Truly a work of art."</p>
+        <div class="t-author">
+          <img src="https://images.unsplash.com/photo-1494790108377-be9c29b29330?w=80&q=80&fit=crop&crop=face" alt="Sarah M." class="t-avatar">
+          <div>
+            <span class="t-name">Sarah &amp; James M.</span>
+            <span class="t-occasion">Wedding, June 2024</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="t-card" data-delay="2">
+        <div class="t-stars">★★★★★</div>
+        <p class="t-text">"I ordered the Midnight Velvet for my mum's 60th and she cried — in the best possible way. The chocolate was so deeply flavoured, the whole family was silent for a moment."</p>
+        <div class="t-author">
+          <img src="https://images.unsplash.com/photo-1438761681033-6461ffad8d80?w=80&q=80&fit=crop&crop=face" alt="Emma L." class="t-avatar">
+          <div>
+            <span class="t-name">Emma L.</span>
+            <span class="t-occasion">Birthday Celebration</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="t-card" data-delay="3">
+        <div class="t-stars">★★★★★</div>
+        <p class="t-text">"The Sunshine Bloom was exactly what we needed for our garden party. Light, fragrant, and gorgeous. People couldn't believe it was made locally. We'll be ordering again."</p>
+        <div class="t-author">
+          <img src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=80&q=80&fit=crop&crop=face" alt="Marcus T." class="t-avatar">
+          <div>
+            <span class="t-name">Marcus T.</span>
+            <span class="t-occasion">Garden Party</span>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- ── CONTACT ── -->
+<section id="contact">
+  <div class="contact-inner">
+
+    <div class="c-info">
+      <div class="section-head">
+        <span class="eyebrow">Place an Order</span>
+        <h2 class="section-title">Let's Create <em>Something</em></h2>
+        <div class="divider"></div>
+      </div>
+      <p class="c-blurb">Every cake at Sugar &amp; Bloom is made to order with locally sourced, seasonal ingredients. We'd love to hear about your celebration and create something truly special for you.</p>
+      <div class="c-details">
+        <div class="c-detail">
+          <div class="c-icon">📍</div>
+          <div><span class="c-lbl">Location</span><span class="c-val">42 Bloom Lane, Artisan Quarter</span></div>
+        </div>
+        <div class="c-detail">
+          <div class="c-icon">📞</div>
+          <div><span class="c-lbl">Phone</span><span class="c-val">(555) 246-8101</span></div>
+        </div>
+        <div class="c-detail">
+          <div class="c-icon">✉️</div>
+          <div><span class="c-lbl">Email</span><span class="c-val">hello@sugarandbloom.co</span></div>
+        </div>
+        <div class="c-detail">
+          <div class="c-icon">🕐</div>
+          <div><span class="c-lbl">Hours</span><span class="c-val">Tue–Sat 8am–6pm &nbsp;·&nbsp; Sun 9am–2pm</span></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="order-form">
+      <h3 class="form-h">Request a Custom Order</h3>
+      <form id="the-form" onsubmit="submitForm(event)">
+        <div class="f-row">
+          <div class="f-grp">
+            <label for="inp-name">Full Name</label>
+            <input type="text" id="inp-name" name="name" placeholder="Your name" required>
+          </div>
+          <div class="f-grp">
+            <label for="inp-email">Email Address</label>
+            <input type="email" id="inp-email" name="email" placeholder="you@email.com" required>
+          </div>
+        </div>
+        <div class="f-row">
+          <div class="f-grp">
+            <label for="inp-phone">Phone Number</label>
+            <input type="tel" id="inp-phone" name="phone" placeholder="(555) 000-0000">
+          </div>
+          <div class="f-grp">
+            <label for="inp-date">Date Needed</label>
+            <input type="date" id="inp-date" name="date" required>
+          </div>
+        </div>
+        <div class="f-grp">
+          <label for="inp-occ">Occasion</label>
+          <select id="inp-occ" name="occasion">
+            <option value="" disabled selected>Select the occasion</option>
+            <option>Birthday</option>
+            <option>Wedding</option>
+            <option>Anniversary</option>
+            <option>Other Celebration</option>
+          </select>
+        </div>
+        <div class="f-grp">
+          <label for="inp-msg">Tell Us About Your Dream Cake</label>
+          <textarea id="inp-msg" name="message" placeholder="Size, flavours, colours, special requests — the more detail the better!"></textarea>
+        </div>
+        <button type="submit" class="f-submit">Send My Request</button>
+      </form>
+      <div class="f-success" id="f-success">
+        <div class="success-icon">🌸</div>
+        <h3 class="success-title">Request received!</h3>
+        <p class="success-txt">We'll be in touch within 24 hours to discuss the details of your special order.</p>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- ── FOOTER ── -->
+<footer>
+  <div class="foot-inner">
+    <div class="foot-top">
+      <div>
+        <div class="foot-brand">Sugar<br><em>&amp;</em><br>Bloom</div>
+        <p class="foot-tag">Handcrafted cakes for<br>life's sweetest moments</p>
+      </div>
+      <div>
+        <h4 class="foot-col-h">Quick Links</h4>
+        <ul class="foot-links">
+          <li><a href="#quiz">Find My Cake</a></li>
+          <li><a href="#menu">Our Menu</a></li>
+          <li><a href="#testimonials">Customer Stories</a></li>
+          <li><a href="#contact">Place an Order</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4 class="foot-col-h">Flavours</h4>
+        <ul class="foot-links">
+          <li><a href="#">Dark Chocolate</a></li>
+          <li><a href="#">Vanilla Bean</a></li>
+          <li><a href="#">Red Velvet</a></li>
+          <li><a href="#">Lemon &amp; Lavender</a></li>
+          <li><a href="#">Seasonal Specials</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="foot-bottom">
+      <p class="foot-copy">© 2025 Sugar &amp; Bloom Bakery. All rights reserved.</p>
+      <div class="foot-social">
+        <a href="#" class="social-a" aria-label="Instagram">IG</a>
+        <a href="#" class="social-a" aria-label="Pinterest">PT</a>
+        <a href="#" class="social-a" aria-label="Facebook">FB</a>
+      </div>
+    </div>
+  </div>
+</footer>
+
+<script>
+// ── NAV SCROLL ──
+const nav = document.getElementById('nav');
+addEventListener('scroll', () => nav.classList.toggle('scrolled', scrollY > 60));
+
+// ── QUIZ ──
+const answers = {occasion: null, flavor: null, budget: null};
+let step = 1;
+
+const recs = {
+  birthday: {
+    chocolate: {name:'The Dark Celebration', desc:'A jaw-dropping triple-layer dark chocolate cake with ganache drip and gold leaf. Birthday perfection for chocolate devotees.', price:'From $85', img:'https://images.unsplash.com/photo-1578985545062-69928b1d9587?w=600&q=80&fit=crop'},
+    vanilla:   {name:'Classic Birthday Bloom', desc:'A towering vanilla bean sponge with whipped mascarpone frosting, fresh berries, and hand-painted florals.', price:'From $65', img:'https://images.unsplash.com/photo-1535141192574-5d4897c12636?w=600&q=80&fit=crop'},
+    'red-velvet': {name:'The Velvet Birthday', desc:'Drama and bold flavour — red velvet layers with cream cheese frosting and a crown of edible roses.', price:'From $75', img:'https://images.unsplash.com/photo-1488477181946-6428a0291777?w=600&q=80&fit=crop'},
+    lemon:     {name:'Sunshine Birthday', desc:'Bright zesty lemon sponge with lavender honey cream. A refreshing twist on the classic birthday cake.', price:'From $60', img:'https://images.unsplash.com/photo-1565958011703-44f9829ba187?w=600&q=80&fit=crop'},
+    surprise:  {name:"The Baker's Birthday Special", desc:"Our chef's inspired seasonal creation — unexpected flavours that are certain to delight.", price:'From $70', img:'https://images.unsplash.com/photo-1621303837174-89787a7d4729?w=600&q=80&fit=crop'},
+  },
+  wedding: {
+    chocolate: {name:'The Grand Chocolate Affair', desc:'A dramatic three-tiered dark chocolate and raspberry wedding cake with hand-sculpted chocolate flowers and gold leaf.', price:'From $450', img:'https://images.unsplash.com/photo-1464349095431-e9a21285b5f3?w=600&q=80&fit=crop'},
+    vanilla:   {name:'The Grand Affair', desc:'A timeless three-tiered masterpiece: champagne sponge, elderflower cream, and hand-piped sugar flowers. Pure bridal elegance.', price:'From $380', img:'https://images.unsplash.com/photo-1464349095431-e9a21285b5f3?w=600&q=80&fit=crop'},
+    'red-velvet': {name:'The Romantic Grand', desc:'A bold wedding statement — red velvet tiers with ivory cream cheese frosting and cascading garden roses.', price:'From $420', img:'https://images.unsplash.com/photo-1464349095431-e9a21285b5f3?w=600&q=80&fit=crop'},
+    lemon:     {name:'Garden Wedding Bloom', desc:'A sun-drenched lemon elderflower wedding cake with fresh edible flowers — perfect for an outdoor celebration.', price:'From $360', img:'https://images.unsplash.com/photo-1464349095431-e9a21285b5f3?w=600&q=80&fit=crop'},
+    surprise:  {name:'The Signature Wedding', desc:'A fully bespoke wedding cake created in close collaboration with you — unique, personal, and utterly unforgettable.', price:'From $400', img:'https://images.unsplash.com/photo-1464349095431-e9a21285b5f3?w=600&q=80&fit=crop'},
+  },
+  anniversary: {
+    chocolate: {name:'Midnight Romance', desc:'A stunning two-tier dark chocolate and cherry cake with gold drip detail — perfect for marking a milestone.', price:'From $120', img:'https://images.unsplash.com/photo-1578985545062-69928b1d9587?w=600&q=80&fit=crop'},
+    vanilla:   {name:'The Classic Romance', desc:'An elegant vanilla and rose water cake with buttercream petals and a gold leaf border. Timeless anniversary perfection.', price:'From $110', img:'https://images.unsplash.com/photo-1535141192574-5d4897c12636?w=600&q=80&fit=crop'},
+    'red-velvet': {name:'Velvet Romance', desc:'Deep red velvet with white cream cheese frosting and crimson rose decoration. Romance in every layer.', price:'From $115', img:'https://images.unsplash.com/photo-1488477181946-6428a0291777?w=600&q=80&fit=crop'},
+    lemon:     {name:'Anniversary Bloom', desc:'A light, joyful lemon and elderflower cake adorned with pressed edible flowers — bright like your love.', price:'From $95', img:'https://images.unsplash.com/photo-1565958011703-44f9829ba187?w=600&q=80&fit=crop'},
+    surprise:  {name:'The Love Story', desc:"A custom anniversary creation inspired by your unique journey together. Share the details and we'll craft something unforgettable.", price:'From $130', img:'https://images.unsplash.com/photo-1621303837174-89787a7d4729?w=600&q=80&fit=crop'},
+  },
+  'just-because': {
+    chocolate: {name:'The Everyday Indulgence', desc:'Because you deserve a beautiful chocolate cake for no reason at all. Rich, fudgy, and unabashedly decadent.', price:'From $55', img:'https://images.unsplash.com/photo-1578985545062-69928b1d9587?w=600&q=80&fit=crop'},
+    vanilla:   {name:'Sweet Tuesday', desc:'A simple, perfect vanilla cake with beautiful piped buttercream. No occasion needed — just pure happiness.', price:'From $48', img:'https://images.unsplash.com/photo-1535141192574-5d4897c12636?w=600&q=80&fit=crop'},
+    'red-velvet': {name:'Just Because Velvet', desc:'Treat yourself to the drama of red velvet without waiting for a special occasion. You are the occasion.', price:'From $52', img:'https://images.unsplash.com/photo-1488477181946-6428a0291777?w=600&q=80&fit=crop'},
+    lemon:     {name:'Bright Day Cake', desc:'A fresh, sunny lemon cake to brighten any ordinary day. Sometimes you just need something zesty and beautiful.', price:'From $45', img:'https://images.unsplash.com/photo-1565958011703-44f9829ba187?w=600&q=80&fit=crop'},
+    surprise:  {name:'The Wild Card', desc:"Let our baker surprise you completely. A seasonal, spontaneous creation — because the best things are unexpected.", price:'From $50', img:'https://images.unsplash.com/photo-1621303837174-89787a7d4729?w=600&q=80&fit=crop'},
+  }
+};
+
+function pickOpt(btn) {
+  const q = btn.dataset.q, v = btn.dataset.v;
+  btn.closest('.q-opts').querySelectorAll('.q-opt').forEach(b => b.classList.remove('sel'));
+  btn.classList.add('sel');
+  if (q === '1') answers.occasion = v;
+  if (q === '2') answers.flavor = v;
+  if (q === '3') answers.budget = v;
+  setTimeout(() => {
+    if (q === '1') advanceTo(2);
+    else if (q === '2') advanceTo(3);
+    else showResult();
+  }, 380);
+}
+
+function advanceTo(n) {
+  const cur = document.getElementById('q' + step);
+  cur.style.transition = 'opacity .35s ease, transform .35s ease';
+  cur.style.opacity = '0';
+  cur.style.transform = 'translateX(-36px)';
+  setTimeout(() => {
+    cur.classList.remove('active');
+    cur.style.cssText = '';
+    const next = document.getElementById('q' + n);
+    next.style.opacity = '0';
+    next.style.transform = 'translateX(44px)';
+    next.style.position = 'relative';
+    next.classList.add('active');
+    requestAnimationFrame(() => requestAnimationFrame(() => {
+      next.style.transition = 'opacity .4s ease, transform .4s cubic-bezier(.4,0,.2,1)';
+      next.style.opacity = '1';
+      next.style.transform = 'translateX(0)';
+    }));
+    step = n;
+    updateProg(n);
+  }, 360);
+}
+
+function updateProg(n) {
+  for (let i = 1; i <= 3; i++) {
+    const d = document.getElementById('pd' + i);
+    d.className = 'prog-dot' + (i < n ? ' done' : i === n ? ' active' : '');
+  }
+}
+
+function showResult() {
+  const stage = document.getElementById('quiz-stage');
+  const prog = document.getElementById('quiz-prog');
+  const result = document.getElementById('quiz-result');
+  const cur = document.getElementById('q' + step);
+
+  document.querySelectorAll('.prog-dot').forEach(d => d.className = 'prog-dot done');
+
+  cur.style.transition = 'opacity .35s ease, transform .35s ease';
+  cur.style.opacity = '0';
+  cur.style.transform = 'translateX(-36px)';
+
+  const rec = (recs[answers.occasion] || recs.birthday)[answers.flavor] || recs.birthday.chocolate;
+  document.getElementById('res-name').textContent = rec.name;
+  document.getElementById('res-desc').textContent = rec.desc;
+  document.getElementById('res-price').textContent = rec.price;
+  const img = document.getElementById('res-img');
+  img.src = rec.img; img.alt = rec.name;
+
+  setTimeout(() => {
+    stage.style.display = 'none';
+    prog.style.display = 'none';
+    result.classList.add('show');
+    requestAnimationFrame(() => requestAnimationFrame(() => result.classList.add('visible')));
+  }, 380);
+}
+
+function retakeQuiz() {
+  const result = document.getElementById('quiz-result');
+  const stage = document.getElementById('quiz-stage');
+  const prog = document.getElementById('quiz-prog');
+
+  result.classList.remove('visible');
+  setTimeout(() => {
+    result.classList.remove('show');
+    answers.occasion = answers.flavor = answers.budget = null;
+    step = 1;
+    ['q1','q2','q3'].forEach(id => {
+      const el = document.getElementById(id);
+      el.className = 'q-card';
+      el.style.cssText = '';
+      el.querySelectorAll('.q-opt').forEach(o => o.classList.remove('sel'));
+    });
+    document.getElementById('q1').classList.add('active');
+    updateProg(1);
+    stage.style.display = '';
+    prog.style.display = '';
+  }, 420);
+}
+
+document.querySelectorAll('.q-opt').forEach(b => b.addEventListener('click', () => pickOpt(b)));
+
+// ── SCROLL REVEAL ──
+const revealObs = new IntersectionObserver((entries) => {
+  entries.forEach(e => {
+    if (e.isIntersecting) {
+      const delay = parseInt(e.target.dataset.delay || 0) * 100;
+      setTimeout(() => e.target.classList.add('visible'), delay);
+      revealObs.unobserve(e.target);
+    }
+  });
+}, {threshold: 0.1});
+
+document.querySelectorAll('.m-card, .t-card').forEach(el => revealObs.observe(el));
+
+// ── FORM ──
+function submitForm(e) {
+  e.preventDefault();
+  const form = document.getElementById('the-form');
+  form.style.transition = 'opacity .3s ease, transform .3s ease';
+  form.style.opacity = '0';
+  form.style.transform = 'translateY(-8px)';
+  setTimeout(() => {
+    form.style.display = 'none';
+    document.getElementById('f-success').classList.add('show');
+  }, 320);
+}
+</script>
+</body>
+</html>
